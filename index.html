@@ -893,12 +893,12 @@
             <hr class="divider-light">
             <div style="text-align:center; font-size:0.75rem; color:#6c8faa; margin-top:1rem;">
                 <i class="fas fa-file-pdf" style="color:#9e2d2f; margin-right:0.3rem;"></i>
-                <a href="#" id="pdfLink" style="color:#5b6f82; text-decoration:none; font-weight:500;" target="_blank">Download CV (PDF)</a>
+                <a href="Resume/Nalla_Perumal_CV_DE.pdf" id="pdfLink" style="color:#5b6f82; text-decoration:none; font-weight:500;" download="Nalla_Perumal_CV_DE.pdf">Download CV (PDF)</a>
             </div>
         </div>
     </div>
 
-    <a href="#" id="downloadPdfBtn" class="download-pdf-btn" download>
+    <a href="Resume/Nalla_Perumal_CV_DE.pdf" id="downloadPdfBtn" class="download-pdf-btn" download="Nalla_Perumal_CV_DE.pdf">
         <i class="fas fa-download"></i> Download CV (PDF)
     </a>
 
@@ -966,10 +966,39 @@
         });
 
         // PDF download links
-        const pdfUrl =
-            "https://raw.githubusercontent.com/nallaperumaletl/nallaperumaletl.github.io/main/Nalla_Perumal_Resume.pdf";
-        document.getElementById('pdfLink').href = pdfUrl;
-        document.getElementById('downloadPdfBtn').href = pdfUrl;
+        const pdfUrl = "Resume/Nalla_Perumal_CV_DE.pdf";
+        const pdfFileName = "Nalla_Perumal_CV_DE.pdf";
+        const pdfLinks = [
+            document.getElementById('pdfLink'),
+            document.getElementById('downloadPdfBtn')
+        ];
+
+        async function downloadPdf(event) {
+            event.preventDefault();
+
+            try {
+                const response = await fetch(pdfUrl);
+                if (!response.ok) throw new Error('Could not load PDF');
+
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const downloadLink = document.createElement('a');
+                downloadLink.href = blobUrl;
+                downloadLink.download = pdfFileName;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                downloadLink.remove();
+                URL.revokeObjectURL(blobUrl);
+            } catch (error) {
+                window.location.href = pdfUrl;
+            }
+        }
+
+        pdfLinks.forEach((link) => {
+            link.href = pdfUrl;
+            link.download = pdfFileName;
+            link.addEventListener('click', downloadPdf);
+        });
     </script>
 </body>
 </html>
