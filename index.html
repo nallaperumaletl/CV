@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nalla Perumal · Data Engineer CV | Professional</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231e2f3e'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%239e2d2f' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='31' font-weight='700' fill='%23ffffff'%3ENP%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', sans-serif;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .cv-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .cv-inner {
+            padding: 2.2rem 2rem;
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Name stays centered; badge sits immediately to its right. */
+        .name-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: baseline;
+            column-gap: 0.5rem;
+            margin-bottom: 0.3rem;
+            width: 100%;
+        }
+
+        .name-block {
+            grid-column: 2;
+            justify-self: center;
+            min-width: 0;
+        }
+
+        .main-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #1e2f3e;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* Inline prompt text; no decorative container. */
+        .typing-badge-wrapper {
+            grid-column: 3;
+            justify-self: start;
+            align-self: baseline;
+            min-width: 0;
+            max-width: 100%;
+            transform: translateY(-0.06em);
+        }
+
+        .typing-badge {
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0;
+            gap: 0.28rem;
+            width: max-content;
+            max-width: 100%;
+            white-space: nowrap;
+        }
+
+        /* Static coding prompt: bold, clearly visible, never animates. */
+        .prompt-static {
+            color: #9e2d2f;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            letter-spacing: 0.3px;
+        }
+
+        .typed-text-row {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        #typed-de {
+            font-weight: 600;
+            color: #9e2d2f;
+            letter-spacing: -0.2px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .underscore-cursor {
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #9e2d2f;
+            margin-left: 1px;
+            animation: blinkUnderscore 1s step-end infinite;
+        }
+
+        @keyframes blinkUnderscore {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .location-badge {
+            font-size: 0.9rem;
+            color: #4a627a;
+            background: #f0f4f9;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-top: 0.3rem;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            background: #f8fafc;
+            padding: 0.9rem 1.2rem;
+            border-radius: 60px;
+            margin: 0.75rem 0 0.2rem;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #1f3b4c;
+            white-space: nowrap;
+            flex-wrap: wrap;
+        }
+
+        .contact-item i {
+            font-size: 1.15rem;
+            color: #9e2d2f;
+            width: 1.4rem;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: #1f3b4c;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: #9e2d2f;
+            text-decoration: underline;
+        }
+
+        hr.divider-light {
+            margin: 1.2rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #dce5ec, transparent);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #9e2d2f;
+            border-left: 4px solid #9e2d2f;
+            padding-left: 0.7rem;
+            margin: 1.2rem 0 0.9rem 0;
+            letter-spacing: -0.2px;
+        }
+
+        .summary-text {
+            background: #f9fbfd;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            color: #2a4055;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badges {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #f0f4f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .status-badge.available {
+            background: #fef5f5;
+        }
+
+        .two-col-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 1.8rem;
+            margin-top: 0.2rem;
+            min-height: 400px;
+        }
+
+        .skill-item {
+            margin-bottom: 0.8rem;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .skill-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1e2f3e;
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .skill-label::before {
+            content: none;
+        }
+
+        .skill-detail {
+            font-size: 0.88rem;
+            color: #3a5b74;
+            margin-left: 0.75rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .cert-link {
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0.3rem 0 0.5rem;
+            transition: all 0.2s ease;
+            word-break: break-word;
+            flex-wrap: wrap;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .cert-link a {
+            color: #1f3b4c;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cert-link:hover {
+            color: #9e2d2f;
+        }
+
+        .exp-entry {
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.2rem;
+            gap: 0.3rem;
+        }
+
+        .exp-company {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e2f3e;
+        }
+
+        .exp-location {
+            font-weight: 500;
+            color: #5b6f82;
+            font-size: 0.85rem;
+        }
+
+        .exp-role {
+            font-style: italic;
+            color: #2c5775;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .exp-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background: #eff3f6;
+            padding: 0.2rem 0.7rem;
+            border-radius: 18px;
+            color: #2c5a6e;
+            white-space: nowrap;
+        }
+
+        .exp-desc {
+            margin-top: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .exp-desc ul {
+            margin: 0.2rem 0 0 1.25rem;
+            list-style-type: disc;
+            padding-left: 0;
+        }
+
+        .exp-desc li {
+            margin-bottom: 0.4rem;
+            font-size: 0.88rem;
+            color: #2a4055;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .tech-project {
+            margin: 1rem 0 1rem 0;
+        }
+
+        .project-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1f3b4c;
+            margin-bottom: 0.25rem;
+            word-break: break-word;
+        }
+
+        .project-title i {
+            color: #9e2d2f;
+            margin-right: 5px;
+        }
+
+        .edu-entry {
+            margin-bottom: 0.9rem;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .edu-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .edu-institution {
+            font-weight: 700;
+            color: #1e2f3e;
+            flex: 1;
+            min-width: 200px;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .edu-major {
+            font-weight: 500;
+            font-size: 0.88rem;
+            color: #2c5775;
+            word-break: break-word;
+        }
+
+        .edu-date {
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #6b7e94;
+            white-space: nowrap;
+        }
+
+        .edu-grade {
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            color: #3d5c74;
+            word-break: break-word;
+        }
+
+        .text-accent {
+            color: #9e2d2f;
+        }
+
+        #skills-section,
+        #certifications-section,
+        #education-section {
+            min-width: 0;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 780px) {
+            .two-col-layout {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            #left-column,
+            #right-column {
+                min-width: 0;
+            }
+
+            .cv-inner {
+                padding: 1.3rem;
+            }
+
+            .main-name {
+                font-size: 2rem;
+            }
+
+            .name-row {
+                column-gap: 0.4rem;
+            }
+
+            #typed-de,
+            .prompt-static {
+                font-size: 0.72rem;
+            }
+
+            .typing-badge {
+                gap: 4px;
+            }
+
+            .contact-row {
+                gap: 0.8rem;
+                justify-content: center;
+                border-radius: 28px;
+                flex-direction: column;
+                align-items: center;
+                padding: 0.7rem 0.8rem;
+            }
+
+            .contact-item {
+                font-size: 0.8rem;
+                gap: 0.3rem;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+                margin: 1rem 0 0.7rem 0;
+            }
+
+            .summary-text {
+                font-size: 0.85rem;
+                padding: 0.7rem;
+            }
+
+            .status-badges {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .skill-label {
+                font-size: 0.85rem;
+            }
+
+            .skill-detail {
+                font-size: 0.82rem;
+                margin-left: 0.5rem;
+            }
+
+            .exp-entry {
+                margin-bottom: 1.2rem;
+            }
+
+            .exp-header {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+
+            .exp-company {
+                font-size: 0.9rem;
+            }
+
+            .exp-role {
+                font-size: 0.8rem;
+            }
+
+            .exp-date {
+                font-size: 0.7rem;
+                align-self: flex-start;
+            }
+
+            .exp-location {
+                font-size: 0.75rem;
+            }
+
+            .exp-desc ul {
+                margin-left: 1rem;
+                padding-left: 0;
+            }
+
+            .exp-desc li {
+                font-size: 0.8rem;
+            }
+
+            .edu-header {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+
+            .edu-institution {
+                font-size: 0.85rem;
+                min-width: auto;
+            }
+
+            .edu-date {
+                font-size: 0.65rem;
+                align-self: flex-start;
+            }
+
+            .cert-link {
+                font-size: 0.8rem;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-name {
+                font-size: 1.5rem;
+            }
+
+            .cv-inner {
+                padding: 1rem 0.8rem;
+            }
+
+            .name-row {
+                column-gap: 0.25rem;
+            }
+
+            #typed-de,
+            .prompt-static {
+                font-size: 0.6rem;
+            }
+
+            .typing-badge {
+                gap: 2px;
+            }
+
+            .underscore-cursor {
+                font-size: 0.64rem;
+            }
+
+            .contact-row {
+                gap: 0.4rem;
+                padding: 0.5rem;
+            }
+
+            .contact-item {
+                font-size: 0.75rem;
+            }
+
+            .section-title {
+                font-size: 1rem;
+            }
+
+            .skill-detail {
+                font-size: 0.78rem;
+            }
+
+            .exp-desc li {
+                font-size: 0.78rem;
+            }
+
+            .project-title {
+                font-size: 0.85rem;
+            }
+
+            .edu-institution {
+                font-size: 0.8rem;
+            }
+
+            .cert-link {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .main-name {
+                font-size: 1.35rem;
+            }
+
+            #typed-de,
+            .prompt-static {
+                font-size: 0.55rem;
+            }
+
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .cv-card {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .contact-row {
+                background: #f3f6fa;
+                border: 1px solid #ccc;
+            }
+
+            .section-title {
+                color: black;
+                border-left-color: #666;
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            .exp-date,
+            .summary-text {
+                background: #e9ecef !important;
+            }
+
+            .two-col-layout {
+                display: grid !important;
+                grid-template-columns: 1fr 1.6fr !important;
+            }
+
+            .underscore-cursor {
+                display: none !important;
+            }
+
+            .download-pdf-btn {
+                display: none !important;
+            }
+        }
+
+        .download-pdf-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #9e2d2f;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.3rem;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 6px 18px rgba(158, 45, 47, 0.3);
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+
+        .download-pdf-btn:hover {
+            background: #7a2325;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-card">
+        <div class="cv-inner">
+            <!-- HEADER: name centered with inline terminal prompt text beside it -->
+            <div class="header-container">
+                <div class="name-row">
+                    <div class="name-block">
+                        <span class="main-name">Nalla Perumal</span>
+                    </div>
+                    <div class="typing-badge-wrapper">
+                        <div class="typing-badge">
+                            <span class="prompt-static">&gt;_</span>
+                            <div class="typed-text-row">
+                                <span id="typed-de"></span>
+                                <span class="underscore-cursor" id="underscoreCursor">_</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-badge">
+                    <i class="fas fa-map-pin"></i> Madurai, Tamil Nadu
+                </div>
+                <div class="contact-row">
+                    <div class="contact-item"><i class="fas fa-phone-square-alt"></i> <a href="tel:+917448857577">+91 74488-57577</a></div>
+                    <div class="contact-item"><i class="fas fa-envelope-square"></i> <a href="mailto:nallaperumal.de@gmail.com">nallaperumal.de@gmail.com</a></div>
+                    <div class="contact-item"><i class="fab fa-github-square"></i> <a href="https://github.com/nallaperumaletl" target="_blank">github.com/nallaperumaletl</a></div>
+                    <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/nallaperumal-de-dataeng" target="_blank">nallaperumal-de-dataeng</a></div>
+                </div>
+            </div>
+
+            <!-- Summary – full fallback content built in -->
+            <div id="summary-section">
+                <div class="section-title">Professional Summary</div>
+                <div class="summary-text">
+                    Results-driven Data Engineer with 5+ years of experience designing and optimizing robust, high-volume data pipelines for both enterprise and distributed environments. Expertise in leveraging <strong>Python</strong>, <strong>SQL</strong> and versatile <strong>ETL frameworks</strong> to build scalable and efficient solutions across any on-premise or modern cloud infrastructure.
+                </div>
+            </div>
+
+            <div id="status-badges-section">
+                <div class="status-badges">
+                    <div class="status-badge available">
+                        <i class="fas fa-check-circle" style="color: #9e2d2f; font-size:0.7rem;"></i> <span>Available for opportunities</span>
+                    </div>
+                    <div class="status-badge">
+                        <i class="fas fa-briefcase" style="color: #9e2d2f; font-size:0.7rem;"></i> <span>5+ Years Experience</span>
+                    </div>
+                    <div class="status-badge">
+                        <i class="fas fa-globe" style="color: #9e2d2f; font-size:0.7rem;"></i> <span>Remote / Hybrid</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider-light">
+
+            <div class="two-col-layout">
+                <div id="left-column">
+                    <div id="skills-section">
+                        <div class="section-title">Skills</div>
+                        <div class="skill-item">
+                            <div class="skill-label">Languages:</div>
+                            <div class="skill-detail">Python, SQL, PL/SQL, UNIX Shell Scripting, PySpark</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Databases & Query Engines:</div>
+                            <div class="skill-detail">Oracle, PostgreSQL, MySQL, MemSQL (SingleStore), Cassandra, DuckDB</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Cloud / Data Platforms:</div>
+                            <div class="skill-detail">Informatica PowerCenter, IICS, Pentaho, Azure Data Factory (ADF), QlikSense, RDS, Redshift, S3, ADLS Gen2, Databricks, DLT</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">DevOps & Utilities:</div>
+                            <div class="skill-detail">Git, Putty, WinSCP</div>
+                        </div>
+                    </div>
+                    <div id="certifications-section">
+                        <div class="section-title" style="margin-top:2rem;">Certifications & Awards</div>
+                        <div class="cert-link">
+                            <i class="fas fa-link text-accent"></i>
+                            <a href="https://nallaperumaletl.github.io/Certifications-Awards/" target="_blank" style="font-weight:500;">Professional Development & Awards Portfolio</a>
+                        </div>
+                        <div style="font-size:0.8rem; margin-top:0.5rem; color:#3b5c74;">
+                            <i class="fas fa-certificate"></i> Recognitions: ETL performance excellence, automation achievements.
+                        </div>
+                    </div>
+                </div>
+                <div id="right-column">
+                    <div id="experience-section">
+                        <div class="section-title">Experience</div>
+                        <div class="exp-entry">
+                            <div class="exp-header">
+                                <span class="exp-company">Tata Communications Ltd</span>
+                                <span class="exp-location">Chennai, IN</span>
+                            </div>
+                            <div class="exp-header">
+                                <span class="exp-role">Senior Engineer II</span>
+                                <span class="exp-date">Feb 2025 – Present</span>
+                            </div>
+                            <div class="exp-desc">
+                                <ul>
+                                    <li>Optimized and rebuilt Informatica ETL pipelines for circuit reconciliation, reducing workflow execution time by 79%.</li>
+                                    <li>Engineered database-driven pipelines re-engineering legacy CAPM API workflows, ensuring automation & data consistency.</li>
+                                    <li>Automated manual ad-hoc reports, eliminating 95% of redundant manual effort.</li>
+                                    <li>Resolved SQL bottlenecks, cutting merge time from >60 min to <15 min.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="exp-entry">
+                            <div class="exp-header">
+                                <span class="exp-company">Tata Communications Ltd</span>
+                                <span class="exp-location">Chennai, IN</span>
+                            </div>
+                            <div class="exp-header">
+                                <span class="exp-role">Senior Engineer I</span>
+                                <span class="exp-date">Jul 2024 – Jan 2025</span>
+                            </div>
+                            <div class="exp-desc">
+                                <ul>
+                                    <li>Automated DoT reporting pipeline handling 28B fact table records; reduced turnaround from hours to under 2 minutes.</li>
+                                    <li>Implemented SCD Type 2 frameworks using SQL + Bash scripts for historical data capture.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="exp-entry">
+                            <div class="exp-header">
+                                <span class="exp-company">Tata Communications Ltd</span>
+                                <span class="exp-location">Chennai, IN</span>
+                            </div>
+                            <div class="exp-header">
+                                <span class="exp-role">Senior Engineer I</span>
+                                <span class="exp-date">Feb 2023 – Jun 2024</span>
+                            </div>
+                            <div class="exp-desc">
+                                <ul>
+                                    <li>Designed Informatica ETL mappings mirroring legacy Teradata logic, ensuring seamless transition to SingleStore DWH.</li>
+                                    <li>Optimized SQL queries and data loading processes; built automated Python scripts for DQA.</li>
+                                    <li>Orchestrated decommissioning of Teradata environment to SingleStore.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="exp-entry">
+                            <div class="exp-header">
+                                <span class="exp-company">Antillo consulting Pvt Ltd</span>
+                                <span class="exp-location">Chennai, IN</span>
+                            </div>
+                            <div class="exp-header">
+                                <span class="exp-role">Data Engineer</span>
+                                <span class="exp-date">Apr 2019 – Jan 2023</span>
+                            </div>
+                            <div class="exp-desc">
+                                <ul>
+                                    <li><strong>Client: Writer Information Management Services (IGRS):</strong> Built scalable Informatica ETL pipelines, improved data quality by 31%.</li>
+                                    <li><strong>Client: Codan Forsikring Insurance, Denmark:</strong> Developed PowerCenter mappings, source-to-target analysis, performance tuning.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="section-title">Technical Tooling & Automation</div>
+                        <div class="tech-project">
+                            <div class="project-title"><i class="fas fa-database"></i> SingleStore Backup & Restore Framework</div>
+                            <ul style="margin-left:1.25rem; font-size:0.88rem; color:#2a4055;">
+                                <li>UNIX scripting framework for on-demand backup/restore of SingleStore using Parquet format + schema validation.</li>
+                                <li>Developed loading scripts with table/schema validation ensuring data integrity.</li>
+                            </ul>
+                        </div>
+                        <div class="tech-project">
+                            <div class="project-title"><i class="fas fa-tachometer-alt"></i> High-Performance Data Ingestion (DuckDB)</div>
+                            <ul style="margin-left:1.25rem; font-size:0.88rem; color:#2a4055;">
+                                <li>Integrated <strong>DuckDB</strong> as query engine to accelerate Parquet ingestion into PostgreSQL.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="education-section">
+                        <div class="section-title">Education</div>
+                        <div class="edu-entry">
+                            <div class="edu-header">
+                                <span class="edu-institution">Alagappa Chettiar Govt College of Engineering and Technology</span>
+                                <span class="edu-date">Aug 2013 – May 2018</span>
+                            </div>
+                            <div class="edu-major">B.E – Electrical and Electronic Engineering</div>
+                            <div class="edu-grade">Karaikudi, TN</div>
+                        </div>
+                        <div class="edu-entry">
+                            <div class="edu-header">
+                                <span class="edu-institution">CEOA Matriculation Higher Secondary School</span>
+                                <span class="edu-date">Jun 2011 – Mar 2013</span>
+                            </div>
+                            <div class="edu-major">Higher Secondary - Computer Science</div>
+                            <div class="edu-grade"><strong>CGPA:</strong> 93.7% · Madurai, TN</div>
+                        </div>
+                        <div class="edu-entry">
+                            <div class="edu-header">
+                                <span class="edu-institution">Don Bosco Higher Secondary School</span>
+                                <span class="edu-date">Jun 2009 – May 2010</span>
+                            </div>
+                            <div class="edu-major">SSLC</div>
+                            <div class="edu-grade"><strong>CGPA:</strong> 92.8% · Madurai, TN</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider-light">
+            <div style="text-align:center; font-size:0.75rem; color:#6c8faa; margin-top:1rem;">
+                <i class="fas fa-file-pdf" style="color:#9e2d2f; margin-right:0.3rem;"></i>
+                <a href="#" id="pdfLink" style="color:#5b6f82; text-decoration:none; font-weight:500;" target="_blank">Download CV (PDF)</a>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" id="downloadPdfBtn" class="download-pdf-btn" download>
+        <i class="fas fa-download"></i> Download CV (PDF)
+    </a>
+
+    <script>
+        async function loadSection(id, url) {
+            const container = document.getElementById(id);
+            if (!container) return;
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Not found');
+                const html = await response.text();
+                // Only replace if we got meaningful content
+                if (html.trim().length > 0) {
+                    container.innerHTML = html;
+                }
+            } catch (error) {
+                // Fallback content already present in the HTML — do nothing
+                console.warn(`Could not load ${url}, using embedded fallback.`);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Attempt to load external section files; fallbacks are already in the DOM
+            loadSection('summary-section', 'summary.html');
+            loadSection('skills-section', 'skills.html');
+            loadSection('certifications-section', 'certifications.html');
+            loadSection('experience-section', 'experience.html');
+            loadSection('education-section', 'education.html');
+
+            // ── Typing animation: only "the de." animates; ">_ " is static ──
+            const fullText = "the de.";
+            const typedSpan = document.getElementById('typed-de');
+            let currentIndex = 0;
+            let isDeleting = false;
+            let timeoutId = null;
+            let pauseTimeout = null;
+
+            function typeAnimation() {
+                if (pauseTimeout) clearTimeout(pauseTimeout);
+                if (!isDeleting) {
+                    if (currentIndex < fullText.length) {
+                        typedSpan.textContent = fullText.substring(0, currentIndex + 1);
+                        currentIndex++;
+                        timeoutId = setTimeout(typeAnimation, 120);
+                    } else {
+                        isDeleting = true;
+                        pauseTimeout = setTimeout(typeAnimation, 2500);
+                    }
+                } else {
+                    if (currentIndex > 0) {
+                        typedSpan.textContent = fullText.substring(0, currentIndex - 1);
+                        currentIndex--;
+                        timeoutId = setTimeout(typeAnimation, 80);
+                    } else {
+                        isDeleting = false;
+                        pauseTimeout = setTimeout(typeAnimation, 800);
+                    }
+                }
+            }
+
+            typedSpan.textContent = '';
+            currentIndex = 0;
+            isDeleting = false;
+            typeAnimation();
+        });
+
+        // PDF download links
+        const pdfUrl =
+            "https://raw.githubusercontent.com/nallaperumaletl/nallaperumaletl.github.io/main/Nalla_Perumal_Resume.pdf";
+        document.getElementById('pdfLink').href = pdfUrl;
+        document.getElementById('downloadPdfBtn').href = pdfUrl;
+    </script>
+</body>
+</html>
